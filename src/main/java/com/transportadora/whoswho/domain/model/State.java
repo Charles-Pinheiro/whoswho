@@ -8,6 +8,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,6 +32,7 @@ public class State extends BaseEntity {
     private String name;
 
     @NotBlank
+    @Size(min = 2, max = 2)
     @Column(name = "acronym", nullable = false, length = 2)
     private String acronym;
 
@@ -41,6 +43,6 @@ public class State extends BaseEntity {
 
     @NotNull
     @ManyToOne
-    @JoinColumn(name = "region_id")
+    @JoinColumn(name = "region_id", nullable = false)
     private Region region;
 }

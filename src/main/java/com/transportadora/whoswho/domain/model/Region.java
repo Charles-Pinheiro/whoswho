@@ -37,6 +37,6 @@ public class Region extends BaseEntity {
 
     @NotNull
     @ManyToOne
-    @JoinColumn(name = "country_id")
+    @JoinColumn(name = "country_id", nullable = false)
     private Country country;
 }

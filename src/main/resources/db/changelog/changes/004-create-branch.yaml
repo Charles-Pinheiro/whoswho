@@ -1,0 +1,97 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-branch
+      author: whoswho
+      changes:
+        - createTable:
+            tableName: branch
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_branch
+                    nullable: false
+              - column:
+                  name: uuid
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_branch_uuid
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: city
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: address
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: BOOLEAN
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: state_id
+                  type: BIGINT
+              - column:
+                  name: country_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_branch_state
+            baseTableName: branch
+            baseColumnNames: state_id
+            referencedTableName: state
+            referencedColumnNames: id
+        - addForeignKeyConstraint:
+            constraintName: fk_branch_country
+            baseTableName: branch
+            baseColumnNames: country_id
+            referencedTableName: country
+            referencedColumnNames: id
+        - createIndex:
+            indexName: idx_branch_state_id
+            tableName: branch
+            columns:
+              - column:
+                  name: state_id
+        - createIndex:
+            indexName: idx_branch_country_id
+            tableName: branch
+            columns:
+              - column:
+                  name: country_id
+        - createIndex:
+            indexName: idx_branch_city
+            tableName: branch
+            columns:
+              - column:
+                  name: city

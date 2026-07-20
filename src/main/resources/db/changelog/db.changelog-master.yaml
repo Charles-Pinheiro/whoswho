@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-country.yaml
+  - include:
+      file: db/changelog/changes/002-create-region.yaml
+  - include:
+      file: db/changelog/changes/003-create-state.yaml
+  - include:
+      file: db/changelog/changes/004-create-branch.yaml
+  - include:
+      file: db/changelog/changes/005-create-employee.yaml

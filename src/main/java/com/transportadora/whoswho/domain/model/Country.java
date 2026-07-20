@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -29,7 +30,8 @@ public class Country extends BaseEntity {
     private String name;
 
     @NotBlank
-    @Column(name = "code", nullable = false, length = 3)
+    @Size(min = 3, max = 3)
+    @Column(name = "code", nullable = false, unique = true, length = 3)
     private String code;
 
     @Builder.Default
