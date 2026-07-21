@@ -1,5 +1,9 @@
 package com.transportadora.whoswho.infrastructure.web.controller;
 
+import com.transportadora.whoswho.application.facade.CountryFacade;
+import com.transportadora.whoswho.domain.country.CountryDTO;
+import com.transportadora.whoswho.domain.country.CreateCountryDTO;
+import com.transportadora.whoswho.domain.country.UpdateCountryDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,36 +25,48 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CountryController {
 
+    private final CountryFacade facade;
+
     @GetMapping
-    public ResponseEntity<String> getAll() {
-        return ResponseEntity.ok("response");
+    public ResponseEntity<List<CountryDTO>> getAll() {
+        List<CountryDTO> response = facade.getAll();
+
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/{uuid}")
-    public ResponseEntity<String> getByUuid(
+    public ResponseEntity<CountryDTO> getByUuid(
             @PathVariable UUID uuid
     ) {
-        return ResponseEntity.ok("response");
+        CountryDTO response = facade.getByUuid(uuid);
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping
-    public ResponseEntity<String> create(
-            @RequestBody @Valid String request
+    public ResponseEntity<CountryDTO> create(
+            @RequestBody @Valid CreateCountryDTO request
     ) {
-        return ResponseEntity.created(URI.create("/tasks/" + "response.uuid")).body("response");
+        CountryDTO response = facade.create(request);
+
+        return ResponseEntity.created(URI.create("/tasks/" + response.uuid())).body(response);
     }
 
     @PatchMapping("/{uuid}")
-    public ResponseEntity<String> update(
-            @PathVariable UUID uuid, @RequestBody @Valid String request
+    public ResponseEntity<CountryDTO> update(
+            @PathVariable UUID uuid, @RequestBody @Valid UpdateCountryDTO request
     ) {
-        return ResponseEntity.ok("response");
+        CountryDTO response = facade.update(uuid, request);
+
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{uuid}")
-    public ResponseEntity<String> delete(
+    public ResponseEntity<Void> delete(
             @PathVariable UUID uuid
     ) {
-        return ResponseEntity.ok("response");
+        facade.delete(uuid);
+
+        return ResponseEntity.noContent().build();
     }
 }

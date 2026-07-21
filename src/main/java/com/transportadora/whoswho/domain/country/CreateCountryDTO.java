@@ -1,4 +1,4 @@
-package com.transportadora.whoswho.infrastructure.web.dto.country;
+package com.transportadora.whoswho.domain.country;
 
 import jakarta.validation.constraints.NotBlank;
 
