@@ -5,6 +5,7 @@ import com.transportadora.whoswho.application.dto.country.CreateCountryDTO;
 import com.transportadora.whoswho.application.dto.country.UpdateCountryDTO;
 import com.transportadora.whoswho.application.mapper.CountryMapper;
 import com.transportadora.whoswho.application.usecase.CountryUseCase;
+import com.transportadora.whoswho.domain.model.Country;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,25 +22,32 @@ public class CountryFacade {
 
     @Transactional(readOnly = true)
     public List<CountryDTO> getAll() {
-        return List.of();
+        return mapper.toDTOList(useCase.getAll());
     }
 
     @Transactional(readOnly = true)
     public CountryDTO getByUuid(UUID uuid) {
-        return new CountryDTO();
+        return mapper.toDTO(useCase.getByUuid(uuid));
     }
 
     @Transactional
     public CountryDTO create(CreateCountryDTO dto) {
-        return new CountryDTO();
+        Country country = mapper.toEntity(dto);
+        country = useCase.create(country);
+
+        return mapper.toDTO(country);
     }
 
     @Transactional
     public CountryDTO update(UUID uuid, UpdateCountryDTO dto) {
-        return new CountryDTO();
+        Country country = mapper.toEntity(dto);
+        country = useCase.update(uuid, country);
+
+        return mapper.toDTO(country);
     }
 
     @Transactional
     public void delete(UUID uuid) {
+        useCase.delete(uuid);
     }
 }
