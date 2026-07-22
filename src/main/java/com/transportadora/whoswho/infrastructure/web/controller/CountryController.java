@@ -1,9 +1,9 @@
 package com.transportadora.whoswho.infrastructure.web.controller;
 
 import com.transportadora.whoswho.application.facade.CountryFacade;
-import com.transportadora.whoswho.domain.country.CountryDTO;
-import com.transportadora.whoswho.domain.country.CreateCountryDTO;
-import com.transportadora.whoswho.domain.country.UpdateCountryDTO;
+import com.transportadora.whoswho.application.dto.country.CountryDTO;
+import com.transportadora.whoswho.application.dto.country.CreateCountryDTO;
+import com.transportadora.whoswho.application.dto.country.UpdateCountryDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package com.transportadora.whoswho.domain.country;
+package com.transportadora.whoswho.application.dto.country;
 
 public record UpdateCountryDTO(
 

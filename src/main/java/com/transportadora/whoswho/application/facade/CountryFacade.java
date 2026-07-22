@@ -1,9 +1,10 @@
 package com.transportadora.whoswho.application.facade;
 
+import com.transportadora.whoswho.application.dto.country.CountryDTO;
+import com.transportadora.whoswho.application.dto.country.CreateCountryDTO;
+import com.transportadora.whoswho.application.dto.country.UpdateCountryDTO;
 import com.transportadora.whoswho.application.mapper.CountryMapper;
-import com.transportadora.whoswho.domain.country.CountryDTO;
-import com.transportadora.whoswho.domain.country.CreateCountryDTO;
-import com.transportadora.whoswho.domain.country.UpdateCountryDTO;
+import com.transportadora.whoswho.application.usecase.CountryUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,6 +17,7 @@ import java.util.UUID;
 public class CountryFacade {
 
     private final CountryMapper mapper;
+    private final CountryUseCase useCase;
 
     @Transactional(readOnly = true)
     public List<CountryDTO> getAll() {
