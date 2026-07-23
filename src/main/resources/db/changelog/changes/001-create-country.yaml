@@ -36,6 +36,8 @@ databaseChangeLog:
                   type: VARCHAR(255)
                   constraints:
                     nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_country_name
               - column:
                   name: code
                   type: VARCHAR(3)

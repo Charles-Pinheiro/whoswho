@@ -58,6 +58,14 @@ databaseChangeLog:
             baseColumnNames: region_id
             referencedTableName: region
             referencedColumnNames: id
+        - addUniqueConstraint:
+            constraintName: uk_state_region_name
+            tableName: state
+            columnNames: region_id, name
+        - addUniqueConstraint:
+            constraintName: uk_state_region_acronym
+            tableName: state
+            columnNames: region_id, acronym
         - createIndex:
             indexName: idx_state_region_id
             tableName: state

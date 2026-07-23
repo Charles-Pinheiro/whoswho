@@ -25,19 +25,20 @@ public class CountryServiceImpl implements CountryService {
 
     @Override
     public Country getByUuid(UUID uuid) {
-        return repository.findByUuid(uuid)
+        return repository.findByUuidAndActiveIsTrue(uuid)
                 .orElseThrow(BusinessException.notFound(Country.class));
     }
 
     @Override
     public Country create(Country country) {
+        String code = country.getCode().toUpperCase();
+        country.setCode(code);
+
         BusinessException.throwIf(
-                repository.existsByCode(country.getCode()),
+                repository.existsByCode(code),
                 ErrorConstants.COUNTRY_CODE_ALREADY_EXISTS,
                 HttpStatus.BAD_REQUEST
         );
-
-        country.setCode(country.getCode().toUpperCase());
 
         return repository.save(country);
     }
@@ -45,17 +46,18 @@ public class CountryServiceImpl implements CountryService {
     @Override
     public Country update(UUID uuid, Country country) {
         Country toUpdate = getByUuid(uuid);
+        String code = country.getCode().toUpperCase();
 
         Optional.ofNullable(country.getName()).ifPresent(toUpdate::setName);
 
-        BusinessException.throwIf(
-                repository.existsByCode(country.getCode()),
-                ErrorConstants.COUNTRY_CODE_ALREADY_EXISTS,
-                HttpStatus.BAD_REQUEST
-        );
+        if (country.getCode() != null && !code.equals(toUpdate.getCode())) {
+            BusinessException.throwIf(
+                    repository.existsByCode(code),
+                    ErrorConstants.COUNTRY_CODE_ALREADY_EXISTS,
+                    HttpStatus.BAD_REQUEST
+            );
 
-        if (country.getCode() != null) {
-            toUpdate.setCode(country.getCode().toUpperCase());
+            toUpdate.setCode(code);
         }
 
         return repository.save(toUpdate);

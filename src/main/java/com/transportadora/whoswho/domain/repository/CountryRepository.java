@@ -13,7 +13,7 @@ public interface CountryRepository extends JpaRepository<Country, Long> {
 
     List<Country> findAllByActiveIsTrue();
 
-    Optional<Country> findByUuid(UUID uuid);
+    Optional<Country> findByUuidAndActiveIsTrue(UUID uuid);
 
     Boolean existsByCode(String code);
 }

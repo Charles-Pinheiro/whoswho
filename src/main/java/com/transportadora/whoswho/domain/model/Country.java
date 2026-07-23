@@ -26,7 +26,7 @@ import lombok.Setter;
 public class Country extends BaseEntity {
 
     @NotBlank
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, unique = true)
     private String name;
 
     @NotBlank

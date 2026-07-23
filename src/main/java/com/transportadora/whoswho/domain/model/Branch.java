@@ -27,7 +27,7 @@ import lombok.Setter;
 public class Branch extends BaseEntity {
 
     @NotBlank
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, unique = true)
     private String name;
 
     @NotBlank
@@ -35,7 +35,7 @@ public class Branch extends BaseEntity {
     private String city;
 
     @NotBlank
-    @Column(name = "address", nullable = false)
+    @Column(name = "address", nullable = false, unique = true)
     private String address;
 
     @NotBlank

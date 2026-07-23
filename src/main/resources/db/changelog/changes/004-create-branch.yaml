@@ -36,6 +36,8 @@ databaseChangeLog:
                   type: VARCHAR(255)
                   constraints:
                     nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_branch_name
               - column:
                   name: city
                   type: VARCHAR(255)
@@ -46,6 +48,8 @@ databaseChangeLog:
                   type: VARCHAR(255)
                   constraints:
                     nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_branch_address
               - column:
                   name: phone
                   type: VARCHAR(255)
