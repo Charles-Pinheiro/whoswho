@@ -1,9 +1,11 @@
 package com.transportadora.whoswho.application.exception;
 
+import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 import java.util.function.Supplier;
 
+@Getter
 public class BusinessException extends RuntimeException {
 
     private final HttpStatus status;
