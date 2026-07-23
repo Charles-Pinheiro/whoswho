@@ -1,9 +1,9 @@
 package com.transportadora.whoswho.infrastructure.web.controller;
 
-import com.transportadora.whoswho.application.facade.CountryFacade;
 import com.transportadora.whoswho.application.dto.country.CountryDTO;
 import com.transportadora.whoswho.application.dto.country.CreateCountryDTO;
 import com.transportadora.whoswho.application.dto.country.UpdateCountryDTO;
+import com.transportadora.whoswho.application.facade.CountryFacade;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -49,7 +49,7 @@ public class CountryController {
     ) {
         CountryDTO response = facade.create(request);
 
-        return ResponseEntity.created(URI.create("/tasks/" + response.uuid())).body(response);
+        return ResponseEntity.created(URI.create("/api/countries/" + response.uuid())).body(response);
     }
 
     @PatchMapping("/{uuid}")
