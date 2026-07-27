@@ -1,11 +1,11 @@
 package com.transportadora.whoswho.application.dto.region;
 
-import java.util.UUID;
+import com.transportadora.whoswho.application.dto.country.CountryUuidDTO;
 
 public record UpdateRegionDTO(
 
         String name,
 
-        UUID countryUuid
+        CountryUuidDTO country
 ) {
 }

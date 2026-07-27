@@ -33,7 +33,7 @@ public class RegionFacade {
     @Transactional
     public RegionDTO create(CreateRegionDTO dto) {
         Region region = mapper.toEntity(dto);
-        region = useCase.create(region, dto.countryUuid());
+        region = useCase.create(region);
 
         return mapper.toDTO(region);
     }
@@ -41,7 +41,7 @@ public class RegionFacade {
     @Transactional
     public RegionDTO update(UUID uuid, UpdateRegionDTO dto) {
         Region region = mapper.toEntity(dto);
-        region = useCase.update(uuid, region, dto.countryUuid());
+        region = useCase.update(uuid, region);
 
         return mapper.toDTO(region);
     }
