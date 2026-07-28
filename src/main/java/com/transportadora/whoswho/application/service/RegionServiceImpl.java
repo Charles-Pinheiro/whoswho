@@ -18,7 +18,6 @@ import java.util.UUID;
 public class RegionServiceImpl implements RegionService {
 
     private final RegionRepository repository;
-    private final CountryService countryService;
 
     @Override
     public List<Region> getAll() {
@@ -32,8 +31,7 @@ public class RegionServiceImpl implements RegionService {
     }
 
     @Override
-    public Region create(Region region, UUID countryUuid) {
-        Country country = countryService.getByUuid(countryUuid);
+    public Region create(Region region, Country country) {
         region.setCountry(country);
 
         BusinessException.throwIf(
@@ -46,26 +44,31 @@ public class RegionServiceImpl implements RegionService {
     }
 
     @Override
-    public Region update(UUID uuid, Region region, UUID countryUuid) {
+    public Region update(UUID uuid, Region region, Country country) {
         Region toUpdate = getByUuid(uuid);
-        Country country = Optional.ofNullable(countryUuid)
-                .map(countryService::getByUuid)
-                .orElse(toUpdate.getCountry());
-        String name = Optional.ofNullable(region.getName()).orElse(toUpdate.getName());
 
-        boolean changedCountry = countryUuid != null && !countryUuid.equals(toUpdate.getCountry().getUuid());
-        boolean changedName = region.getName() != null && !region.getName().equals(toUpdate.getName());
+        Country targetCountry = Optional.ofNullable(country)
+                .orElse(toUpdate.getCountry());
+
+        String targetName = Optional.ofNullable(region.getName())
+                .orElse(toUpdate.getName());
+
+        boolean changedCountry = country != null
+                && !country.getUuid().equals(toUpdate.getCountry().getUuid());
+
+        boolean changedName = region.getName() != null
+                && !region.getName().equals(toUpdate.getName());
 
         if (changedCountry || changedName) {
             BusinessException.throwIf(
-                    repository.existsByCountryAndName(country, name),
+                    repository.existsByCountryAndName(targetCountry, targetName),
                     ErrorConstants.REGION_ALREADY_EXISTS,
                     HttpStatus.BAD_REQUEST
             );
         }
 
         Optional.ofNullable(region.getName()).ifPresent(toUpdate::setName);
-        Optional.ofNullable(countryUuid).ifPresent(ignored -> toUpdate.setCountry(country));
+        Optional.ofNullable(country).ifPresent(toUpdate::setCountry);
 
         return repository.save(toUpdate);
     }

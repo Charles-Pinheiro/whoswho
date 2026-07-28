@@ -1,7 +1,6 @@
 package com.transportadora.whoswho.application.mapper;
 
 import com.transportadora.whoswho.application.dto.country.CountryDTO;
-import com.transportadora.whoswho.application.dto.country.CountryUuidDTO;
 import com.transportadora.whoswho.application.dto.country.CreateCountryDTO;
 import com.transportadora.whoswho.application.dto.country.UpdateCountryDTO;
 import com.transportadora.whoswho.domain.model.Country;
@@ -25,6 +24,4 @@ public interface CountryMapper {
     Country toEntity(CreateCountryDTO dto);
 
     Country toEntity(UpdateCountryDTO dto);
-
-    Country toEntity(CountryUuidDTO dto);
 }

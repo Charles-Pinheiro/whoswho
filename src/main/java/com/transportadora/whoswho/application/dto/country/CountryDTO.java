@@ -8,8 +8,6 @@ public record CountryDTO(
 
         String name,
 
-        String code,
-
-        Boolean active
+        String code
 ) {
 }

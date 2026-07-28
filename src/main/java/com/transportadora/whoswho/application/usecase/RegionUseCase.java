@@ -11,9 +11,9 @@ public interface RegionUseCase {
 
     Region getByUuid(UUID uuid);
 
-    Region create(Region region);
+    Region create(Region region, UUID countryUuid);
 
-    Region update(UUID uuid, Region region);
+    Region update(UUID uuid, Region region, UUID countryUuid);
 
     void delete(UUID uuid);
 }

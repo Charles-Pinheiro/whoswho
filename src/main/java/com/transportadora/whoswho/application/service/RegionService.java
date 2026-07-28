@@ -1,5 +1,6 @@
 package com.transportadora.whoswho.application.service;
 
+import com.transportadora.whoswho.domain.model.Country;
 import com.transportadora.whoswho.domain.model.Region;
 
 import java.util.List;
@@ -11,9 +12,9 @@ public interface RegionService {
 
     Region getByUuid(UUID uuid);
 
-    Region create(Region region, UUID countryUuid);
+    Region create(Region region, Country country);
 
-    Region update(UUID uuid, Region region, UUID countryUuid);
+    Region update(UUID uuid, Region region, Country country);
 
     void delete(UUID uuid);
 }
