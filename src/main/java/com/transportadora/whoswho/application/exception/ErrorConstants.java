@@ -12,6 +12,8 @@ public enum ErrorConstants {
     BRANCH_NAME_ALREADY_EXISTS("This Branch name is already used"),
     BRANCH_ADDRESS_ALREADY_EXISTS("This Branch address is already used"),
     BRANCH_STATE_DOES_NOT_BELONG_TO_COUNTRY("This State does not belong to the Branch Country"),
+    EMPLOYEE_EMAIL_ALREADY_EXISTS("This Employee email is already used"),
+    EMPLOYEE_PHONE_ALREADY_EXISTS("This Employee phone is already used"),
     ;
 
     private final String message;

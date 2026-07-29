@@ -33,10 +33,10 @@ public class Employee extends BaseEntity {
     @Column(name = "job_title", nullable = false)
     private String jobTitle;
 
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "email", nullable = false)
     private String email;
 
-    @Column(name = "phone", unique = true)
+    @Column(name = "phone")
     private String phone;
 
     @Builder.Default
