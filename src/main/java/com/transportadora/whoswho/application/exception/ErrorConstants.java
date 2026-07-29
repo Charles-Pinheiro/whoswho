@@ -9,6 +9,9 @@ public enum ErrorConstants {
     REGION_ALREADY_EXISTS("This Region already exists for this Country"),
     STATE_NAME_ALREADY_EXISTS("This State name is already used in this Region"),
     STATE_ACRONYM_ALREADY_EXISTS("This State acronym is already used in this Region"),
+    BRANCH_NAME_ALREADY_EXISTS("This Branch name is already used"),
+    BRANCH_ADDRESS_ALREADY_EXISTS("This Branch address is already used"),
+    BRANCH_STATE_DOES_NOT_BELONG_TO_COUNTRY("This State does not belong to the Branch Country"),
     ;
 
     private final String message;
