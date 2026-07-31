@@ -9,3 +9,5 @@ databaseChangeLog:
       file: db/changelog/changes/004-create-branch.yaml
   - include:
       file: db/changelog/changes/005-create-employee.yaml
+  - include:
+      file: db/changelog/changes/006-create-app-user.yaml
