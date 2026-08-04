@@ -14,6 +14,8 @@ public enum ErrorConstants {
     BRANCH_STATE_DOES_NOT_BELONG_TO_COUNTRY("This State does not belong to the Branch Country"),
     EMPLOYEE_EMAIL_ALREADY_EXISTS("This Employee email is already used"),
     EMPLOYEE_PHONE_ALREADY_EXISTS("This Employee phone is already used"),
+    USER_EMAIL_ALREADY_EXISTS("This User email is already used"),
+    USER_ROLE_REQUIRES_BRANCH("ADMIN and USER roles require a Branch"),
     ;
 
     private final String message;
