@@ -1,3 +1,8 @@
 spring:
   application:
     name: whoswho
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS}

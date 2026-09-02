@@ -25,7 +25,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class UserController {
 
-    private UserFacade facade;
+    private final UserFacade facade;
 
     @GetMapping
     public ResponseEntity<List<UserDTO>> getAll() {

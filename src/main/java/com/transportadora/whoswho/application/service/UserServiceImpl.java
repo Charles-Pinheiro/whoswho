@@ -6,6 +6,7 @@ import com.transportadora.whoswho.domain.model.Branch;
 import com.transportadora.whoswho.domain.model.User;
 import com.transportadora.whoswho.domain.model.enumeration.UserRole;
 import com.transportadora.whoswho.domain.repository.UserRepository;
+import com.transportadora.whoswho.infrastructure.security.CurrentUserProvider;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,6 +22,7 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
+    private final CurrentUserProvider currentUserProvider;
 
     @Override
     public List<User> getAll() {
@@ -34,7 +36,23 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User getByEmail(String email) {
+        return repository.findByEmailAndActiveIsTrue(email)
+                .orElseThrow(BusinessException.notFound(User.class));
+    }
+
+    @Override
     public User create(User user, Branch branch) {
+        User authenticated = getAuthenticatedUser();
+
+        if (isAdmin(authenticated)) {
+            validateAdminCanCreate(
+                    authenticated,
+                    user.getRole(),
+                    branch
+            );
+        }
+
         String normalizedEmail = normalizeEmail(user.getEmail());
 
         BusinessException.throwIf(
@@ -54,6 +72,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User update(UUID uuid, User user, Branch branch) {
+        User authenticated = getAuthenticatedUser();
+
+        if (isAdmin(authenticated)) {
+            validateAdminCanManageTarget(
+                    authenticated,
+                    user
+            );
+        }
+
         User toUpdate = getByUuid(uuid);
 
         String normalizedEmail = Optional.ofNullable(user.getEmail())
@@ -87,6 +114,21 @@ public class UserServiceImpl implements UserService {
         return repository.save(toUpdate);
     }
 
+    @Override
+    public void delete(UUID uuid) {
+        User authenticated = getAuthenticatedUser();
+
+        User user = getByUuid(uuid);
+
+        if (isAdmin(authenticated)) {
+            validateAdminCanManageTarget(authenticated, user);
+        }
+
+        user.setActive(Boolean.FALSE);
+
+        repository.save(user);
+    }
+
     private void validateBranchRequirement(UserRole role, Branch branch) {
         boolean requiresBranch = role == UserRole.ROLE_ADMIN || role == UserRole.ROLE_USER;
 
@@ -101,12 +143,54 @@ public class UserServiceImpl implements UserService {
         return email.trim().toLowerCase();
     }
 
-    @Override
-    public void delete(UUID uuid) {
-        User user = getByUuid(uuid);
+    private User getAuthenticatedUser() {
+        return currentUserProvider.getCurrentUser();
+    }
+    private boolean isSuperAdmin(User user) {
+        return user.getRole() == UserRole.ROLE_SUPER_ADMIN;
+    }
+    private boolean isAdmin(User user) {
+        return user.getRole() == UserRole.ROLE_ADMIN;
+    }
 
-        user.setActive(Boolean.FALSE);
+    private Branch getAdminBranch(User admin) {
+        BusinessException.throwIf(
+                admin.getBranch() == null,
+                ErrorConstants.ADMIN_MUST_HAVE_BRANCH,
+                HttpStatus.FORBIDDEN
+        );
+        return admin.getBranch();
+    }
 
-        repository.save(user);
+    private void validateAdminCanManageTarget(User admin, User target) {
+        Branch adminBranch = getAdminBranch(admin);
+
+        boolean targetIsUser = target.getRole() == UserRole.ROLE_USER;
+        boolean sameBranch = target.getBranch() != null
+                && target.getBranch().getUuid().equals(adminBranch.getUuid());
+
+        BusinessException.throwIf(
+                !targetIsUser || !sameBranch,
+                ErrorConstants.ADMIN_CAN_ONLY_MANAGE_USERS,
+                HttpStatus.FORBIDDEN
+        );
+    }
+
+    private void validateAdminCanCreate(
+            User admin,
+            UserRole requestedRole,
+            Branch requestedBranch
+    ) {
+        Branch adminBranch = getAdminBranch(admin);
+
+        boolean allowedRole = requestedRole == UserRole.ROLE_USER;
+        boolean sameBranch = requestedBranch != null
+                && requestedBranch.getUuid().equals(adminBranch.getUuid());
+
+        BusinessException.throwIf(
+                !allowedRole || !sameBranch,
+                ErrorConstants.ADMIN_CAN_ONLY_MANAGE_USERS,
+                HttpStatus.FORBIDDEN
+        );
     }
 }

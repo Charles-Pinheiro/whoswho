@@ -16,6 +16,14 @@ public enum ErrorConstants {
     EMPLOYEE_PHONE_ALREADY_EXISTS("This Employee phone is already used"),
     USER_EMAIL_ALREADY_EXISTS("This User email is already used"),
     USER_ROLE_REQUIRES_BRANCH("ADMIN and USER roles require a Branch"),
+    USER_NOT_FOUND("User not found"),
+    AUTHENTICATED_USER_NOT_FOUND("Authenticated user not found"),
+    USER_ACCESS_DENIED("You do not have permission to manage this User"),
+    ADMIN_MUST_HAVE_BRANCH("The authenticated ADMIN must have a Branch"),
+    ADMIN_CAN_ONLY_MANAGE_USERS("ADMIN can only manage USER role accounts from the same Branch"),
+    INVALID_OR_EXPIRED_JWT_TOKEN("Invalid or expired authentication token"),
+    INVALID_AUTHENTICATION_JWT_TOKEN("Invalid authentication token"),
+    INVALID_CREDENTIALS("Invalid email or password"),
     ;
 
     private final String message;

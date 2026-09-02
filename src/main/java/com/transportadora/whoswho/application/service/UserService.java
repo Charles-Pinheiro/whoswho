@@ -12,6 +12,8 @@ public interface UserService {
 
     User getByUuid(UUID uuid);
 
+    User getByEmail(String email);
+
     User create(User user, Branch branch);
 
     User update(UUID uuid, User user, Branch branch);
